@@ -497,6 +497,10 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      max-width: calc(100vw - 16px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--card-border);
@@ -505,6 +509,10 @@
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
       transition: opacity 0.35s ease;
+    }
+
+    .hud-dock::-webkit-scrollbar {
+      display: none;
     }
 
     .dock-sep {
@@ -524,6 +532,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      touch-action: manipulation;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -1273,6 +1282,7 @@
       font: 600 0.94rem/1 'IBM Plex Sans', system-ui, sans-serif;
       text-decoration: none;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -1362,6 +1372,28 @@
       }
     }
 
+    @media (hover: none) {
+      body.hud-calm .hud-dock {
+        opacity: 0.72;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1040px) {
+      .cp-wrap {
+        max-width: clamp(340px, 46vw, 440px);
+      }
+      .card {
+        padding: 20px 22px;
+      }
+    }
+
     @media (max-width: 960px) {
       .minimap {
         display: none;
@@ -1373,12 +1405,26 @@
     }
 
     @media (max-width: 760px) {
+      :root {
+        --nav-h: 56px;
+      }
+      .brand img {
+        height: 34px;
+      }
+      .nav-inner {
+        gap: 8px;
+        padding: 4px max(4vw, env(safe-area-inset-right, 0px) + 10px) 4px max(4vw, env(safe-area-inset-left, 0px) + 10px);
+      }
       section,
       section[data-side="left"],
       section[data-side="right"] {
         align-items: flex-end;
         justify-content: center;
-        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        padding:
+          calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 16px)
+          max(4vw, env(safe-area-inset-right, 0px) + 12px)
+          calc(72px + env(safe-area-inset-bottom, 0px))
+          max(4vw, env(safe-area-inset-left, 0px) + 12px);
       }
       .cp-wrap {
         max-width: 100%;
@@ -1389,28 +1435,45 @@
       }
       .card {
         max-width: 100%;
+        padding: 18px 18px;
+      }
+      .card::before {
+        border-radius: 18px;
       }
       .card::after {
         display: none;
       }
+      .ph {
+        margin-bottom: 12px;
+      }
       .ph img {
-        max-height: 32svh;
+        max-height: min(26svh, 210px);
       }
       .hero-logo {
-        width: min(176px, 54%);
+        width: min(176px, 52%);
+        margin-bottom: 10px;
       }
       .nav-links a.hide-sm {
         display: none;
+      }
+      .ir-dot {
+        height: 12px;
       }
       .telemetry {
         left: 12px;
         right: 12px;
         width: auto;
-        top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 10px);
+        top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 8px);
+        padding: 10px 12px;
       }
-      .team-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+      .actions {
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .btn {
+        min-height: 40px;
+        padding: 9px 16px;
+        font-size: 0.88rem;
       }
       .exploded-labels {
         display: none;
@@ -1419,24 +1482,40 @@
 
     @media (max-width: 480px) {
       .hud-dock {
-        max-width: calc(100vw - 16px);
-        padding: 4px;
+        max-width: calc(100vw - 12px);
+        bottom: max(10px, env(safe-area-inset-bottom, 0px) + 8px);
+        padding: 3px;
         gap: 2px;
       }
       .dock-btn {
-        padding: 7px 9px;
-        font-size: 0.72rem;
+        padding: 6px 8px;
+        font-size: 0.70rem;
       }
       .dock-icon-btn {
         width: 28px;
         height: 28px;
         padding: 0;
       }
+      .member-card {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 9px;
+        padding: 8px 10px;
+      }
+      .member-photo {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+      }
       .gantry-lights {
         gap: 8px;
         padding: 12px;
       }
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+      }
       .trophy-pill {
+        height: 32px;
         padding: 0 9px;
         font-size: 0.76rem;
       }
@@ -1445,9 +1524,32 @@
       }
     }
 
-    @media (max-height: 520px) and (max-width: 900px) {
-      section {
+    @media (max-height: 520px) and (max-width: 960px) {
+      :root {
+        --nav-h: 48px;
+      }
+      .brand img {
+        height: 30px;
+      }
+      section,
+      section[data-side="left"],
+      section[data-side="right"] {
         align-items: center;
+        padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 10px);
+        padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+      }
+      .card {
+        padding: 14px 18px;
+      }
+      .ph img {
+        max-height: 28svh;
+      }
+      .telemetry {
+        display: none;
+      }
+      .hud-dock {
+        bottom: max(8px, env(safe-area-inset-bottom, 0px) + 6px);
+        padding: 3px;
       }
     }
   </style>
@@ -3009,11 +3111,15 @@
       const size = () => {
         W = Math.max(window.innerWidth, 1);
         H = Math.max(window.innerHeight, 1);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W <= 760 ? 1.5 : 1.75));
         renderer.setSize(W, H, false);
+        camera.aspect = W / H;
+        camera.updateProjectionMatrix();
         cacheLayoutMetrics();
         updateScrollProgress();
         if (W > 760) {
-          const s = camMode === 'chase' ? targetShift : 0;
+          const shiftScale = W < 1040 ? 0.75 : 1;
+          const s = camMode === 'chase' ? targetShift * shiftScale : 0;
           camShift = s;
           appliedShift = s;
           camera.setViewOffset(W, H, s * W, 0, W, H);
@@ -3165,8 +3271,9 @@
         } else {
           const sway = still ? 0 : Math.sin(time / 4000) * 0.35 + mx * 0.6;
           const camAngle = botHeading + 2.5 + sway;
-          const dist = (isCalm ? 9.2 : 6.0) + explodeVal * 1.8;
-          const height = (isCalm ? 4.9 : 3.8) + explodeVal * 1.0 - (still ? 0 : my * 1.8);
+          const portraitPull = W < H ? Math.min(3.4, (H / W - 1) * 2.1) : 0;
+          const dist = (isCalm ? 9.2 : 6.0) + portraitPull + explodeVal * 1.8;
+          const height = (isCalm ? 4.9 : 3.8) + portraitPull * 0.38 + explodeVal * 1.0 - (still ? 0 : my * 1.8);
           camGoal.set(p.x + Math.sin(camAngle) * dist, height, p.z + Math.cos(camAngle) * dist);
           lookGoal.set(p.x, 0.78 + explodeVal * 0.72, p.z);
         }
@@ -3437,6 +3544,7 @@
       size();
 
       window.addEventListener('resize', size, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(size, 140), { passive: true });
       window.addEventListener('load', () => { cacheLayoutMetrics(); updateScrollProgress(); if (!autoRun) syncRunButtons(); }, { passive: true });
       window.addEventListener('scroll', () => {
         updateScrollProgress();
